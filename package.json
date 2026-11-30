@@ -1,0 +1,21 @@
+{
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.0",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.0"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "demo": "node scripts/make-demo.mjs",
+    "photos": "node scripts/download-stock-images.mjs",
+    "build": "vite build",
+    "preview": "vite preview",
+    "images": "node scripts/build-products.mjs"
+  }
+}
