@@ -2,6 +2,8 @@ import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Header from "./Header";
 import Footer from "./Footer";
+import ProductDetailsPanel from "../product/ProductDetailsPanel";
+import StorePanel from "../store/StorePanel";
 
 export default function Layout() {
   const { pathname } = useLocation();
@@ -17,6 +19,8 @@ export default function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <ProductDetailsPanel />
+      <StorePanel />
     </>
   );
 }
