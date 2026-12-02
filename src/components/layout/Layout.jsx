@@ -3,14 +3,21 @@ import { Outlet, useLocation } from "react-router-dom";
 import Header from "./Header";
 import Footer from "./Footer";
 import ProductDetailsPanel from "../product/ProductDetailsPanel";
-import StorePanel from "../store/StorePanel";
 
 export default function Layout() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    if (!hash) {
+      window.scrollTo(0, 0);
+      return undefined;
+    }
+
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "smooth" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [pathname, hash]);
 
   return (
     <>
@@ -20,7 +27,6 @@ export default function Layout() {
       </main>
       <Footer />
       <ProductDetailsPanel />
-      <StorePanel />
     </>
   );
 }

@@ -35,7 +35,7 @@ export default function Cart() {
           {lines.map((l) => (
             <div className="cart-item" key={l.key}>
               <Link to={`/product/${l.product.id}`}>
-                <ProductImage src={l.product.image} alt={l.product.name} />
+                <ProductImage src={l.product.image} alt={l.product.name} type={l.product.type} />
               </Link>
               <div>
                 <h3>{l.product.name}</h3>

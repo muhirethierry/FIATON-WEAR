@@ -4,14 +4,17 @@ export const SITE = {
   city: "Kigali, Rwanda",
   hours: "Open 24 hours / 7 days",
   phoneDisplay: "0785 996 668",
+  phoneHref: "+250785996668",
   whatsapp: "250785996668",
+  mapUrl: "https://maps.app.goo.gl/aW3i6xnJiNKq2BQW9",
   currency: "RWF",
 };
 
 export const NAV_LINKS = [
   { to: "/", label: "Home" },
-  { to: "/shop", label: "Shop" },
-  { to: "/contact", label: "Contact" },
+  { to: "/#shop", label: "Shop" },
+  { to: "/#testimonials", label: "Testimonials" },
+  { to: "/#contact", label: "Contact" },
 ];
 
 export const GENDER_FILTERS = [

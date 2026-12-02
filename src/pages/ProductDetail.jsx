@@ -28,7 +28,6 @@ function Detail({ product }) {
     setError("");
     addToCart(product.id, size);
     setAdded(true);
-    setTimeout(() => setAdded(false), 1800);
   };
 
   return (
@@ -39,7 +38,7 @@ function Detail({ product }) {
 
       <div className="detail">
         <div className="detail-img">
-          <ProductImage src={product.image} alt={product.name} />
+          <ProductImage src={product.image} alt={product.name} type={product.type} />
         </div>
 
         <div className="detail-info">
@@ -49,15 +48,21 @@ function Detail({ product }) {
           <h1>{product.name}</h1>
           <p className="detail-price">{formatPrice(product.price)}</p>
 
-          <p className="field-label">Size</p>
-          <div className="sizes">
+          <div className="size-picker-heading">
+            <p className="field-label">Choose your size</p>
+            <span className="size-selection">{size ? `Selected: ${size}` : "Select one to continue"}</span>
+          </div>
+          <div className="sizes" role="group" aria-label="Choose a size">
             {getSizes(product).map((s) => (
               <button
+                type="button"
                 key={s}
                 className={size === s ? "size active" : "size"}
+                aria-pressed={size === s}
                 onClick={() => {
                   setSize(s);
                   setError("");
+                  setAdded(false);
                 }}
               >
                 {s}
@@ -65,14 +70,23 @@ function Detail({ product }) {
             ))}
           </div>
           {error && <p className="form-error">{error}</p>}
+          <p className="size-help">Sizes shown are examples. We’ll confirm the actual stock and fit with you.</p>
 
           <div className="detail-actions">
-            <Button onClick={handleAdd} full>{added ? "Added to cart ✓" : "Add to cart"}</Button>
+            <Button onClick={handleAdd} full disabled={!size}>
+              {added ? `Added size ${size} to bag ✓` : size ? `Add size ${size} to bag` : "Choose a size to add to bag"}
+            </Button>
             <Button href={orderLink(product, size)} external variant="outline" full>Order on WhatsApp</Button>
             <Button onClick={() => toggleWish(product.id)} variant="outline" full>
               {wished ? "♥ In wishlist" : "♡ Add to wishlist"}
             </Button>
           </div>
+          {added && (
+            <div className="size-added-message" role="status" aria-live="polite">
+              <span>Size {size} is in your bag.</span>
+              <Link to="/cart">Review bag →</Link>
+            </div>
+          )}
 
           <ul className="perks">
             <li>🕒 Message us any time, we are open 24/7</li>

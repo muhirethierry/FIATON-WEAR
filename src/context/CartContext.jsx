@@ -22,6 +22,7 @@ const save = (key, value) => {
 export function CartProvider({ children }) {
   const [cart, setCart] = useState(() => load("fw_cart", []));
   const [wishlist, setWishlist] = useState(() => load("fw_wishlist", []));
+  const [selectedProduct, setSelectedProduct] = useState(null);
 
   useEffect(() => {
     save("fw_cart", cart);
@@ -60,6 +61,8 @@ export function CartProvider({ children }) {
     () => ({
       cart,
       wishlist,
+      selectedProduct,
+      setSelectedProduct,
       cartCount: cart.reduce((sum, i) => sum + i.qty, 0),
       addToCart,
       setQty,
@@ -68,7 +71,7 @@ export function CartProvider({ children }) {
       toggleWish,
       isWished: (id) => wishlist.includes(id),
     }),
-    [cart, wishlist, addToCart, setQty, removeItem, clearCart, toggleWish]
+    [cart, wishlist, selectedProduct, addToCart, setQty, removeItem, clearCart, toggleWish]
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
